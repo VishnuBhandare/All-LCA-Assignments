@@ -1,1 +1,95 @@
+# Different Operations on Dictionary, Tuple and List Data Structures
 
+# -----------------------------------
+# 1. LIST OPERATIONS
+# -----------------------------------
+
+print("\n----- LIST OPERATIONS -----")
+
+my_list = [10, 20, 30, 40, 50]
+
+print("Original List:", my_list)
+
+my_list.append(60)
+print("After Append:", my_list)
+
+my_list.insert(2, 25)
+print("After Insert:", my_list)
+
+my_list.remove(30)
+print("After Remove:", my_list)
+
+my_list.pop()
+print("After Pop:", my_list)
+
+my_list.sort()
+print("After Sort:", my_list)
+
+my_list.reverse()
+print("After Reverse:", my_list)
+
+
+# -----------------------------------
+# 2. TUPLE OPERATIONS
+# -----------------------------------
+
+print("\n----- TUPLE OPERATIONS -----")
+
+my_tuple = (10, 20, 30, 20, 40, 50)
+
+print("Original Tuple:", my_tuple)
+
+print("Count of 20:", my_tuple.count(20))
+
+print("Index of 30:", my_tuple.index(30))
+
+print("Length of Tuple:", len(my_tuple))
+
+print("Maximum Element:", max(my_tuple))
+
+print("Minimum Element:", min(my_tuple))
+
+new_tuple = my_tuple + (60, 70)
+print("After Concatenation:", new_tuple)
+
+print("Tuple Repetition:", my_tuple * 2)
+
+
+# -----------------------------------
+# 3. DICTIONARY OPERATIONS
+# -----------------------------------
+
+print("\n----- DICTIONARY OPERATIONS -----")
+
+my_dict = {
+    "Name": "Student",
+    "Roll_No": 101,
+    "Branch": "Computer Engineering"
+}
+
+print("Original Dictionary:", my_dict)
+
+print("Student Name:", my_dict["Name"])
+
+my_dict["Year"] = "First Year"
+print("After Adding:", my_dict)
+
+my_dict["Roll_No"] = 102
+print("After Updating:", my_dict)
+
+print("Branch:", my_dict.get("Branch"))
+
+print("Dictionary Keys:", my_dict.keys())
+
+print("Dictionary Values:", my_dict.values())
+
+print("Dictionary Items:", my_dict.items())
+
+my_dict.pop("Year")
+print("After Removing Year:", my_dict)
+
+my_dict.update({"College": "MIT-WPU"})
+print("After Dictionary Update:", my_dict)
+
+
+print("\n----- PROGRAM EXECUTED SUCCESSFULLY -----")
