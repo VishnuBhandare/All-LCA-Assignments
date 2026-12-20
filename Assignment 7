@@ -1,1 +1,120 @@
+import pandas as pd
+import matplotlib.pyplot as plt
 
+# Read the CSV file
+df = pd.read_csv("Titanic-Dataset.csv")
+
+print(df)
+
+# Dataset dimensions
+print("\nShape:")
+print(df.shape)
+
+# Column names and data types
+print("\nColumns:")
+print(df.columns)
+
+print("\nData Types:")
+print(df.dtypes)
+
+# Statistical summary
+print("\nStatistical Summary:")
+print(df.describe())
+
+# Count passengers in each class
+counts = df["Pclass"].value_counts().sort_index()
+
+plt.bar(counts.index, counts.values)
+plt.xlabel("Passenger Class")
+plt.ylabel("Number of Passengers")
+plt.title("Number of Passengers in Each Class")
+plt.xticks([1, 2, 3])
+plt.show()
+
+print(counts)
+print(type(counts))
+print(counts.index, counts.values)
+
+# Calculate mean fare for first-class passengers
+mean_fare = df[df["Pclass"] == 1]["Fare"].mean()
+print("\nMean Fare of First Class:", mean_fare)
+
+# Titanic passenger survival
+counts = df["Survived"].value_counts().sort_index()
+
+plt.bar(counts.index, counts.values)
+plt.xlabel("Survival Status")
+plt.ylabel("Number of Passengers")
+plt.title("Titanic Passenger Survival")
+plt.xticks([0, 1], ["Not Survived", "Survived"])
+plt.show()
+
+# Titanic survival by gender
+counts = df.groupby(["Survived", "Sex"]).size().unstack()
+
+print(counts)
+
+counts.plot(kind="bar")
+plt.xlabel("Survival Status")
+plt.ylabel("Number of Passengers")
+plt.title("Titanic Survival by Gender")
+plt.xticks([0, 1], ["Not Survived", "Survived"], rotation=0)
+plt.show()
+
+# Scatter plot: Age vs Fare
+data = df.dropna(subset=["Age", "Fare"])
+
+plt.scatter(data["Age"], data["Fare"])
+plt.xlabel("Age")
+plt.ylabel("Fare")
+plt.title("Age vs Fare in Titanic Dataset")
+plt.show()
+
+# Sort dataset by fare
+dfs = df.sort_values(by="Fare")
+
+# Display passengers who paid zero fare
+print("\nPassengers with Zero Fare:")
+print(df[df["Fare"] == 0])
+
+# Display two passengers with the highest fares
+print("\nTwo Highest Fares:")
+print(dfs.tail(2))
+
+# Observation:
+# A few passengers paid exceptionally high fares
+# compared with most passengers.
+
+# Scatter plot: Passenger Class vs Fare
+data = df.dropna(subset=["Pclass", "Fare"])
+
+plt.scatter(data["Pclass"], data["Fare"])
+plt.xlabel("Passenger Class")
+plt.ylabel("Fare")
+plt.title("Passenger Class vs Fare")
+plt.xticks([1, 2, 3])
+plt.grid(True)
+plt.show()
+
+# Scatter plot: Passenger Class vs Age
+data = df.dropna(subset=["Pclass", "Age"])
+
+plt.scatter(data["Pclass"], data["Age"])
+plt.xlabel("Passenger Class")
+plt.ylabel("Age")
+plt.title("Passenger Class vs Age")
+plt.xticks([1, 2, 3])
+plt.grid(True)
+plt.show()
+
+# Calculate average fare for each class
+avg_fare = df.groupby("Pclass")["Fare"].mean()
+
+# Line graph: Average Fare by Passenger Class
+plt.plot(avg_fare.index, avg_fare.values, marker="o")
+plt.xlabel("Passenger Class")
+plt.ylabel("Average Fare")
+plt.title("Average Fare by Passenger Class")
+plt.xticks([1, 2, 3])
+plt.grid(True)
+plt.show()
